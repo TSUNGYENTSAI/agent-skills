@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personal Development Guideline"
+  short_description: "Capture and verify local agent workflows"
+  default_prompt: "Use $personal-development-guideline to capture my actual development workflow for this repository. Fill the local-only template, verify access without mutations, and flag uncertainties for my review. Do not commit or upload the result."
