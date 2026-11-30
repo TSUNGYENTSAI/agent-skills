@@ -81,13 +81,13 @@ The skill keeps the project-specific architecture and verification contracts in 
 ## Use Personal Development Guideline
 
 ```text
-Use $personal-development-guideline to capture my actual development workflow
-for this repository using the blank template. Verify access with read-only
-checks, identify unknowns, and save the filled guideline outside all Git
-working trees. Do not commit or upload the result.
+Use $personal-development-guideline to capture my durable development workflow
+in English. Keep the guideline concise, verify essential access, and report
+blockers separately. Save it privately outside all Git working trees; do not
+commit or upload it.
 ```
 
-The same guideline supports onboarding and offboarding. Review a completed local draft before approving it; only sanitized, generic skill/template improvements belong in this public repository. The first real-project pilot is an evaluation, not a proven benefit.
+The guideline is a short operational reference, not an audit report or project summary. The same document supports onboarding and refinement. Only generic skill/template improvements belong in this public repository.
 
 ## Use the judgment skills
 
