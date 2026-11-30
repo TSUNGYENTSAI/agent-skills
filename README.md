@@ -13,6 +13,7 @@ Personal agent skills by Tsung-Yen Tsai: reusable, judgment-oriented workflows f
 | [Engineering Evidence Review](skills/engineering-evidence-review/SKILL.md) | Judge what tests, benchmarks, and demonstrations actually establish, and which evidence is needed next. |
 | [Semantic Boundary Review](skills/semantic-boundary-review/SKILL.md) | Clarify facts, assumptions, decision authority, interfaces, and representation fidelity before abstracting. |
 | [Decision-Driven PoC](skills/decision-driven-poc/SKILL.md) | Frame research spikes and feasibility experiments around a decision, uncertainty, and stop rules. |
+| [Personal Development Guideline](skills/personal-development-guideline/SKILL.md) | Capture, verify and refine a local-only personal development workflow for each repository, portable across coding agents. |
 
 ## Install in Codex
 
@@ -76,6 +77,17 @@ evidence, and improve the repo's development environment when a mistake repeats.
 ```
 
 The skill keeps the project-specific architecture and verification contracts in the project. For a specialized question, invoke the relevant focused skill (for example, `readable-implementation` for code structure or `engineering-evidence-review` for auditing claims). Do not automatically chain all the skills. The [pilot protocol](skills/engineering-discipline/references/pilot-protocol.md) is an evaluation recipe, not evidence of proven benefit.
+
+## Use Personal Development Guideline
+
+```text
+Use $personal-development-guideline to capture my durable development workflow
+in English. Keep the guideline concise, verify essential access, and report
+blockers separately. Save it privately outside all Git working trees; do not
+commit or upload it.
+```
+
+The guideline is a short operational reference, not an audit report or project summary. The same document supports onboarding and refinement. Only generic skill/template improvements belong in this public repository.
 
 ## Use the judgment skills
 

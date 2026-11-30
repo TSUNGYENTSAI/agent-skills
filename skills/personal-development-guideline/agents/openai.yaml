@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personal Development Guideline"
+  short_description: "Capture concise local agent workflows"
+  default_prompt: "Use $personal-development-guideline to capture my durable development workflow in English. Verify essential access, keep the guideline concise and local-only, and report blockers separately."
