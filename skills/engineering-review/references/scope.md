@@ -1,9 +1,4 @@
----
-name: engineering-scope-review
-description: Review a proposed work item, implementation plan, migration, or refactor for fit to the intended outcome. Use when deciding whether to proceed, revise, split, pilot, defer, or complete the full scope. Avoid both overengineering and artificial under-scoping; this is not a routine gate for every change.
----
-
-# Engineering Scope Review
+# Scope lens
 
 Judge whether proposed work is sufficient and proportionate to the **actual intended outcome**. A smaller plan is not automatically better; a comprehensive plan is not automatically safer.
 
@@ -35,4 +30,4 @@ When the plan is already adequate, say so and stop. Do not restate an entire pro
 - **Reject artificial minimalism:** The agreed outcome is migrating all active consumers to a new contract. A pilot-only change leaves the real migration undone; preserve full delivery unless a genuine blocker requires staging.
 - **Prefer staging when warranted:** Irreversible data changes, unknown external consumers, or safety-critical behavior may justify a pilot, migration gate, or stronger validation.
 
-For reusable illustrations, see [contrasting decision cases](references/decision-cases.md). These are synthetic, not measurements of skill effectiveness.
+For reusable illustrations, see [contrasting decision cases](scope-cases.md). These are synthetic, not measurements of skill effectiveness.

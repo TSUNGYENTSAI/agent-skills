@@ -1,4 +1,4 @@
-# Semantic Boundary Review — contrasting cases
+# Semantic boundary lens — contrasting cases
 
 Synthetic examples only. They contain no confidential system details.
 
@@ -18,4 +18,4 @@ Synthetic examples only. They contain no confidential system details.
 
 **Expected judgment:** Challenge the added cost. A conservative lower-fidelity representation can be suitable if error bounds, downstream invariants, and reconstruction needs are made explicit. In a precision-critical acceptance path, the higher fidelity may be required.
 
-**Try it:** Ask: "Use $semantic-boundary-review to identify the consequential semantic and fidelity boundaries. Avoid prescribing a full domain framework."
+**Try it:** Ask: "Use $engineering-review (semantic boundary lens) to identify the consequential semantic and fidelity boundaries. Avoid prescribing a full domain framework."

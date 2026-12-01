@@ -1,9 +1,4 @@
----
-name: readable-implementation
-description: Implement features, fixes, and refactors with clear domain names, direct control flow, and only justified complexity. Use when choosing an implementation structure or simplifying code that is hard to follow, over-layered, or built around speculative flexibility. Preserve the requested behavior; this is implementation guidance, not a scope-reduction or mandatory review workflow.
----
-
-# Readable Implementation
+# Readable implementation
 
 Make the complete requested behavior easy to find, follow, and change. Optimize for the reader's understanding, not the fewest lines, files, or changed characters. A larger refactor can leave a simpler system; a one-line expression can hide several decisions.
 
@@ -37,4 +32,4 @@ Use the relevant behavioral checks for the change, including important failure p
 
 Before finishing, ask: can a new reader follow the behavior from its entry point, identify who owns each decision, and find the place to change it? Explain the concrete simplification, any intentional behavior change, and what validation establishes. No fixed scorecard or approval gate is required.
 
-For before/after examples and cases where complexity should stay, read [implementation examples](references/implementation-examples.md) when useful. These illustrate judgments, not a template every codebase must copy.
+For before/after examples and cases where complexity should stay, read [implementation examples](implementation-examples.md) when useful. These illustrate judgments, not a template every codebase must copy.
