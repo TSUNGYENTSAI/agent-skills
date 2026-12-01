@@ -1,9 +1,4 @@
----
-name: semantic-boundary-review
-description: Review domain models, data contracts, APIs, rule layers, ownership boundaries, and computational representations for semantic confusion or premature abstractions. Use when deciding what facts exist, who has authority to decide them, what can be inferred, and how much representation fidelity downstream work needs.
----
-
-# Semantic Boundary Review
+# Semantic boundary lens
 
 Clarify the meaning and authority of information **before** making its implementation structure permanent. A tidy module diagram does not repair an ambiguous domain model.
 
@@ -29,4 +24,4 @@ Highlight the few semantic distinctions that matter, their authority and transfo
 
 Separate **confirmed as-built**, **proposed design**, and **unresolved** claims. If a dependency is truly undecided, label it; do not supply speculative implementation as fact. Do not change schemas or code unless requested.
 
-See [contrasting decision cases](references/decision-cases.md) for synthetic examples.
+See [contrasting decision cases](semantic-boundary-cases.md) for synthetic examples.

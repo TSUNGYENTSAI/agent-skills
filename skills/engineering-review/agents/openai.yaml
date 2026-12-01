@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Review"
+  short_description: "Judge scope, evidence, boundaries or PoC decisions"
+  default_prompt: "Use $engineering-review to pick the lens that fits this decision, judge it against the actual evidence, and recommend only changes that would alter the outcome."

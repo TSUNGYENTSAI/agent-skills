@@ -1,4 +1,4 @@
-# Engineering Scope Review — contrasting cases
+# Scope lens — contrasting cases
 
 Synthetic, non-proprietary examples illustrating the judgment. They are not recorded agent trials.
 
@@ -18,4 +18,4 @@ Synthetic, non-proprietary examples illustrating the judgment. They are not reco
 
 **Expected judgment:** Revise. A pilot can reduce uncertainty, but cannot satisfy the stated outcome. Include the active consumers and contract checks, or name the precise blocker and an explicit follow-through plan.
 
-**Try it:** Ask: "Use $engineering-scope-review on each proposal. Explain the smallest *sufficient* scope and when the opposite scope choice would be justified."
+**Try it:** Ask: "Use $engineering-review (scope lens) on each proposal. Explain the smallest *sufficient* scope and when the opposite scope choice would be justified."

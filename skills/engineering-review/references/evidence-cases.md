@@ -1,4 +1,4 @@
-# Engineering Evidence Review — contrasting cases
+# Evidence lens — contrasting cases
 
 Synthetic, non-proprietary illustrations, not measured agent evaluations.
 
@@ -18,4 +18,4 @@ Synthetic, non-proprietary illustrations, not measured agent evaluations.
 
 **Expected judgment:** Reject the unnecessary campaign. Check the targeted message contract; state any untested claim plainly.
 
-**Try it:** Ask: "Use $engineering-evidence-review to separate the claims, observed evidence, and remaining uncertainty in both cases."
+**Try it:** Ask: "Use $engineering-review (evidence lens) to separate the claims, observed evidence, and remaining uncertainty in both cases."

@@ -1,9 +1,4 @@
----
-name: engineering-evidence-review
-description: Evaluate engineering benchmarks, tests, PoC reports, demos, and completion claims by matching each claim or decision to supporting evidence. Use when deciding what is proven, what is still unknown, or which validation is worth running. Do not turn every small code change into a qualification campaign.
----
-
-# Engineering Evidence Review
+# Evidence lens
 
 The strength of an engineering claim must not exceed the evidence supporting it. More tests, charts, or documentation are not inherently better evidence.
 
@@ -38,4 +33,4 @@ State **supported**, **conditional**, or **not established** for each consequent
 
 Do not turn a result review into a new research program, claim domain acceptance from solver success, or equate CI green with production-ready.
 
-See [contrasting decision cases](references/decision-cases.md) for synthetic illustrations.
+See [contrasting decision cases](evidence-cases.md) for synthetic illustrations.

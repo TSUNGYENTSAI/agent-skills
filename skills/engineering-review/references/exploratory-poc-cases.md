@@ -1,4 +1,4 @@
-# Decision-Driven PoC — contrasting cases
+# Exploratory PoC lens — contrasting cases
 
 Synthetic, non-proprietary examples, not results of real trials.
 
@@ -20,4 +20,4 @@ Synthetic, non-proprietary examples, not results of real trials.
 
 **Countercase:** A production feature already has approved requirements and operational acceptance gates. Do not recast its delivery as an exploratory PoC.
 
-**Try it:** Ask: "Use $decision-driven-poc to compare these proposals and give explicit proceed/pivot/stop criteria, without inventing product-demand evidence."
+**Try it:** Ask: "Use $engineering-review (exploratory PoC lens) to compare these proposals and state what result would support proceed, pivot or stop, without inventing product-demand evidence."
