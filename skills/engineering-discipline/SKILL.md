@@ -1,6 +1,6 @@
 ---
 name: engineering-discipline
-description: Apply cross-project engineering discipline to substantial agent-assisted implementation and iterative development. Use when starting or changing a codebase, preparing verifiable implementation evidence, or converting recurring agent mistakes into better architecture and tooling. Focus on a repeatable inner loop, sparse purposeful comments, proof-oriented review, and preventing accumulated complexity without adding ceremony.
+description: Apply cross-project engineering discipline to agent-assisted implementation, refactoring and iterative development. Use when starting or changing a codebase, choosing an implementation structure, simplifying hard-to-follow or over-layered code, preparing verifiable implementation evidence, or converting recurring agent mistakes into better architecture and tooling. Focus on a repeatable inner loop, sparse purposeful comments, proof-oriented review, and preventing accumulated complexity without adding ceremony.
 ---
 
 # Engineering Discipline
@@ -14,23 +14,19 @@ This skill describes **personal engineering habits** and how to apply them. It d
 ## Five durable habits
 
 1. **Design from the domain and data.** Establish the intended behavior, inputs, invariants, owners and canonical extension point before inventing code. Challenge the premise and read the closest real implementation.
-2. **Write less, clearer code.** Reuse and consolidate first; prefer simple direct control flow over one-caller wrappers, parallel pipelines, compatibility shims and speculative generality. Name the data shape and ownership. Make illegal states difficult to represent.
+2. **Write less, clearer code.** Reuse and consolidate first; prefer simple direct control flow over one-caller wrappers, parallel pipelines, compatibility shims and speculative generality. Name the data shape and ownership. Make illegal states difficult to represent. Optimize for the reader's understanding, not the fewest lines; simplifying never authorizes dropping requested behavior. For a concrete structure or readability decision, read `references/readable-implementation.md` (examples in `references/implementation-examples.md`).
 3. **Comments are an exception, not a solution.** Favor readable code, types, tests and executable checks over comments defending a workaround. Review existing/new comments for stale claims or encoded rules. Retain a concise comment when it carries information not recoverable from code (external specification, subtle mathematical or concurrency invariant, necessary safety constraint, intentional non-obvious trade-off, legal/license notice). Do not delete necessary API docstrings or project-mandated documentation. Never treat “few comments” as a numeric quality metric. See `references/comment-policy.md`.
 4. **Spend serious effort proving behavior.** Do not declare success because code compiles, unit tests are green, or an agent says “done.” Use the narrowest **real execution surface** that can prove the claimed behavior, then increase coverage with risk. Verification often deserves the largest share of a nontrivial task's effort, but do not enforce an arbitrary 70% time/token quota. See `references/verification-evidence.md`.
 5. **Review proof and prevent recurrence.** Inspect executable results, screenshots/video, traces, replay, contract/property checks or formal models when relevant; always retain enough code/architecture review to assess responsibility and long-term maintenance. For each repeated mistake, improve API/design first, then type/lint/test/CI, with prose last. A Skill can guide this; only tools and code enforce it.
 
-## Relationship to focused skills
+## Relationship to other skills
 
-This is the cross-cutting **working habit**, not a mandatory pipeline of reviews. Use the repository's own contract as authority, and invoke focused skills only when their distinct question is consequential:
+This is the cross-cutting **working habit**, not a mandatory pipeline of reviews. Use the repository's own contract as authority, and invoke another skill only when its distinct question is consequential:
 
-- `readable-implementation` for a concrete code-structure or readability decision.
-- `engineering-evidence-review` for auditing whether a stated claim is supported by supplied tests, metrics, or demonstrations.
-- `engineering-scope-review` when deciding whether a proposed delivery scope is sufficient.
-- `semantic-boundary-review` for ambiguous data meaning or decision ownership.
-- `decision-driven-poc` for a bounded experiment before committing to a capability.
+- `engineering-review` for judging scope, evidence behind a claim, semantic boundaries, or an exploratory PoC decision.
 - `codebase-visual-docs` when producing a reader-oriented system explanation.
 
-Do not automatically chain these skills or require another document for ordinary changes. The goal is one engineering loop, not six reports.
+Do not automatically chain skills or require another document for ordinary changes. The goal is one engineering loop, not several reports.
 
 ## Choose the lightest workflow
 
