@@ -7,7 +7,8 @@ description: Review or re-review a GitLab merge request, verify findings and req
 
 Complete each review with a decision the owner can act on: **CAN MERGE** or
 **CANNOT MERGE YET**, tied to an exact reviewed HEAD and the actual merge gates.
-"No actionable findings" describes code review; it does not establish merge readiness.
+The recommendation expresses the review decision; report CI progress separately.
+Pending or running CI alone is not a reason for **CANNOT MERGE YET**.
 
 ## Establish scope and authority
 
@@ -52,9 +53,11 @@ Identify the applicable requirements and their sources before deciding readiness
 - Explicit prerequisites, mergeability constraints, and required owner decisions.
 - Validation or acceptance evidence that is explicitly required before merge.
 
-Use **PASS**, **FAIL**, or **UNVERIFIED** for each applicable gate and name the
-specific evidence or action needed to resolve a non-passing gate. Scale the
-presentation to the MR; a small change may need only a sentence.
+Use **PASS**, **FAIL**, or **UNVERIFIED** for each applicable gate; report CI
+that is queued, pending or running as **PENDING**. Name the specific evidence or
+action needed for a non-passing gate. Pending CI does not itself change the review
+recommendation. Scale the presentation to the MR; a small change may need only a
+sentence.
 
 Separate merge gates from post-merge rollout/acceptance, work-item closure,
 optional improvements, and limitations of this particular review. An unrun
@@ -65,13 +68,19 @@ unclear and materially affects readiness, identify the exact owner decision
 needed; do not silently assert either that it blocks merge or that it is waived.
 
 **CAN MERGE** means no unresolved merge-blocking findings and all applicable
-pre-merge gates are supported by current evidence or an explicit authorized
-waiver. Name the passing gates and keep optional follow-ups separate.
+non-pending pre-merge gates are supported by current evidence or an explicit
+authorized waiver. If required CI is still queued, pending or running, give
+**CAN MERGE** with its current status and state that actual merging remains subject
+to required CI passing. Do not wait for CI solely to finish the review or treat
+this recommendation as a CI pass or waiver. Name the passing gates and keep
+optional follow-ups separate.
 
-**CANNOT MERGE YET** means a required gate failed, is unverified, or a material
-gate decision is unresolved. Distinguish a proven failure from missing evidence
-or an owner decision. Name the minimum changes/evidence that would permit merge.
-Do not claim passing CI proves domain correctness or deployment readiness.
+**CANNOT MERGE YET** requires a concrete blocker: a defect, a failed required
+check, missing required evidence other than CI still in progress, or an unresolved
+material gate decision. Name the blocker and the minimum changes/evidence that
+would permit merge. For example, no findings with CI running is **CAN MERGE — CI
+pending**; a failed required CI job is **CANNOT MERGE YET**. Do not claim passing
+CI proves domain correctness or deployment readiness.
 
 ## Publish a fresh conclusion
 
