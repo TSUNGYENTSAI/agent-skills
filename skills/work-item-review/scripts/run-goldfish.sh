@@ -73,7 +73,7 @@ done
 status=0
 case "$reviewer" in
   codex)
-    codex -a never exec --ignore-user-config --ignore-rules -s read-only \
+    codex -a never exec --ignore-rules -s read-only \
       -c 'web_search="disabled"' --ephemeral --output-last-message "$out" "$prompt" \
       </dev/null >"$log" 2>&1 || status=$?
     ;;
