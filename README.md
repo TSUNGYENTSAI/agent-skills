@@ -13,6 +13,7 @@ The set is intentionally small. A skill earns its place only when it encodes a n
 | [GitLab MR Review](skills/gitlab-mr-review/SKILL.md) | Review or re-review a GitLab merge request and give an explicit CAN MERGE / CANNOT MERGE YET recommendation tied to the reviewed HEAD and merge gates. |
 | [Codebase Visual Docs](skills/codebase-visual-docs/SKILL.md) | Explain an existing system through code-grounded documents, architecture diagrams, and focused flow visualizations. |
 | [Personal Development Guideline](skills/personal-development-guideline/SKILL.md) | Capture, verify and refine a local-only personal development workflow for each repository, portable across coding agents. |
+| [Work Item Review](skills/work-item-review/SKILL.md) | Use a fresh CLI reviewer to check a work item's readiness or an implementation's conformance. Prefer a different model family. Explicit invocation only. |
 
 Project-specific facts (hosts, credentials, gates, paths) belong in each project's `AGENTS.md`/docs, not in these skills. Project-only skills stay in that project.
 
@@ -60,11 +61,18 @@ blockers separately. Save it privately outside all Git working trees; do not
 commit or upload it.
 ```
 
+```text
+Use $work-item-review in post mode for work item 334. Collect the raw item and
+its change, run a fresh Codex reviewer, verify each finding against the code,
+and report actions. Do not edit the work item.
+```
+
 Bundled illustrations are synthetic and demonstrate intended judgments, not measured effectiveness:
 
 - Engineering Review cases: [scope](skills/engineering-review/references/scope-cases.md), [evidence](skills/engineering-review/references/evidence-cases.md), [semantic boundary](skills/engineering-review/references/semantic-boundary-cases.md), [exploratory PoC](skills/engineering-review/references/exploratory-poc-cases.md).
 - Engineering Discipline [implementation examples](skills/engineering-discipline/references/implementation-examples.md).
 - Codebase Visual Docs [worked example](skills/codebase-visual-docs/references/worked-example/request.md).
+- Work Item Review [illustrative summary](skills/work-item-review/references/example-summary.md).
 
 ## Repository layout
 
@@ -74,13 +82,18 @@ skills/<skill-name>/
   SKILL.md             Instructions and trigger description (name, description only)
   agents/openai.yaml   Codex display metadata and invocation policy
   references/          Detailed guidance, cases and fixtures, loaded on demand
+  scripts/             Optional workflow helpers
 ```
 
 Keep `SKILL.md` frontmatter to `name` and `description` so both agents accept it; put agent-specific settings in agent-specific files. Before publishing changes, resolve relative links and run any affected examples. Structural checks do not establish whether a skill makes good decisions; use real tasks to improve, merge or delete skills.
 
 ## 中文說明
 
-這個 repository 收錄可持續修正的個人工程判斷 Skills，同時供 Codex 與 Claude Code 使用（`install.sh` 以 symlink 連結，`git pull` 即更新）。目前只保留五項：`engineering-discipline`（日常實作、可讀性與實際驗證）、`engineering-review`（範圍、證據、語意邊界、探索性 PoC 四種判斷視角，一次只用一種）、`gitlab-mr-review`（明確的合併建議與 gate）、`codebase-visual-docs`（以程式為依據的架構說明）與 `personal-development-guideline`（本機私人開發指引）。原本的 `readable-implementation` 已併入 `engineering-discipline`，四個 review skills 已併入 `engineering-review`。專案專屬的事實與 Skills 留在各專案中。Skill 指令與可重用 prompt 維持英文。
+這個 repository 收錄可持續修正的個人工程判斷 Skills，同時供 Codex 與 Claude Code 使用（`install.sh` 以 symlink 連結，`git pull` 即更新）。目前保留六項：`engineering-discipline`（日常實作、可讀性與實際驗證）、`engineering-review`（範圍、證據、語意邊界、探索性 PoC 四種判斷視角，一次只用一種）、`gitlab-mr-review`（明確的合併建議與 gate）、`codebase-visual-docs`（以程式為依據的架構說明）、`personal-development-guideline`（本機私人開發指引）與 `work-item-review`（用新的 reviewer 工作階段檢查 work item，開工前查缺漏，實作後比對結果。優先選用不同模型系列）。原本的 `readable-implementation` 已併入 `engineering-discipline`，四個 review skills 已併入 `engineering-review`。專案專屬的事實與 Skills 留在各專案中。Skill 指令與可重用 prompt 維持英文。
+
+## Credits
+
+[Work Item Review](skills/work-item-review/SKILL.md) is inspired by Google's [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (Apache-2.0).
 
 ## License
 
