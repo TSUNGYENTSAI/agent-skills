@@ -1,41 +1,11 @@
-# Minimal repo-owned engineering contract
+# Minimal repository-owned engineering contract
 
-Use existing README/architecture guide/AGENTS.md plus source and CI. Avoid a duplicate registry.
+Use existing README, AGENTS.md, architecture documents, code and CI as authority. Record only decisions that materially affect implementation or verification.
 
-## Operating model and guarantee boundary
+- **Operating model:** supported users, entrypoints, execution conditions and external obligations.
+- **Guarantees and assumptions:** required behavior, invariants, failure semantics, trusted inputs and ownership/mutation assumptions. Explicitly exclude unsupported integrity, compatibility, recovery or availability guarantees where relevant.
+- **Architecture:** decision owners, allowed dependencies, extension points, external interfaces and persisted formats.
+- **Validation:** real trust boundaries, necessary internal invariants, independent output evaluation when required, and existing executable checks/CI gates.
+- **Evolution:** consumer migration, obsolete paths, material decisions requiring authorization, and evidence retention if needed.
 
-Record only decisions that affect implementation or verification; use existing project guidance rather than creating a parallel contract.
-
-- Supported users, entrypoints and execution conditions (including concurrency, persistence and recovery when relevant).
-- Trust assumptions: input ownership, mutation and external boundaries. Distinguish assumptions from requirements to enforce them.
-- Required guarantees: domain behavior, invariants, failure semantics, applicable safety/security obligations and external contracts.
-- Explicit non-guarantees: deliberately unsupported usage, integrity, availability, compatibility or recovery where relevant.
-- Validation ownership: input checks at real trust boundaries, necessary internal invariants and appropriate output evaluation.
-
-Do not implement or test excluded guarantees by default. Revisit the contract when supported usage, risks, consumer obligations or requirements change. Missing documentation is not permission to ignore a material safety, security or correctness risk.
-
-## Architecture (only what is not mechanically discoverable)
-- Core domain capabilities and decision owners: actual symbols/paths.
-- Canonical extension paths and a small working example for each important capability.
-- Allowed dependencies and meaningful forbidden imports (enforced if deterministic).
-- Externally consumed interfaces, persisted formats and cross-repo limits.
-
-## Verification entrypoint
-- How to build/run/doctor the actual app/service/model/simulator.
-- Fast local check; CI gates; meaningful end-to-end or domain proof.
-- Feature map or benchmark scenarios only when needed; evidence retention location.
-
-## Evolution and lifecycle
-- How to move consumers off deprecated APIs and retire old entrypoints.
-- Where disposable experiments/raw output belong.
-- Which changes require explicit architecture review rather than automatic approval.
-
-## Policy exceptions
-- Required comments/docstrings and external protocol/safety constraints.
-- Cases where a separate observer, harness or independent evaluator is essential and not a duplicated decision.
-
-## One example of a good MR
-- New behavior and expected failure/success evidence.
-- Updated canonical path (not a parallel path).
-- Tests/evidence artifact pointers.
-- Architecture delta or none; remaining unverified areas.
+An assumption need not be a runtime check. Do not silently expand or weaken guarantees; revisit them when usage, risks or obligations change. Missing documentation is not permission to ignore material correctness, security or safety risks.
