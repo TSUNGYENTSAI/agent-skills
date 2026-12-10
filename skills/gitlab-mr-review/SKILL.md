@@ -28,6 +28,10 @@ A merge recommendation never performs or authorizes the merge itself.
 
 ## Review the change and its evidence
 
+Establish the current supported operating model, guarantees and trust assumptions from the repository contract, acceptance criteria and actual consumers. For each potential defect, identify the required behavior or invariant violated, a credible trigger within supported usage, and the material consequence. Do not treat an explicitly unsupported workflow or violation of a trusted-input assumption as a defect merely because it can be constructed. If an assumption is unsafe, contradicted by actual use, or conflicts with material security, safety or external obligations, surface that risk as an explicit scope/architecture decision; do not silently expand the implementation contract.
+
+Review unnecessary complexity as well as missing behavior: duplicate validation, speculative compatibility, new infrastructure or authority without a current need. A material violation of an agreed architecture or contract may block merge. Optional hardening and simplification suggestions belong outside merge gates.
+
 For an initial review, inspect the proposed change and the owning code/contracts.
 For a re-review, identify changes since the previous reviewed revision, check
 prior blockers, and inspect affected interactions, including rebase changes.
@@ -75,7 +79,7 @@ to required CI passing. Do not wait for CI solely to finish the review or treat
 this recommendation as a CI pass or waiver. Name the passing gates and keep
 optional follow-ups separate.
 
-**CANNOT MERGE YET** requires a concrete blocker: a defect, a failed required
+**CANNOT MERGE YET** requires a concrete blocker: a material defect within the applicable contract or a consequential unresolved scope/safety decision, a failed required
 check, missing required evidence other than CI still in progress, or an unresolved
 material gate decision. Name the blocker and the minimum changes/evidence that
 would permit merge. For example, no findings with CI running is **CAN MERGE — CI
