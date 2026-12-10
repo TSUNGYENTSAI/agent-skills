@@ -17,8 +17,7 @@ The user owns material severity changes and decisions about scope or follow-up. 
 | `pre` | Before implementation (a Ready gate) | Work item, linked docs, repository |
 | `post` | Before merge or closing the item | The above plus the implementing change |
 
-Default to `post` when the item is implemented (a linked MR or commits exist),
-otherwise `pre`.
+Respect an explicitly requested mode. Otherwise use `post` when the intended review is implementation conformance and a relevant implementing change is available; use `pre` for readiness. A linked MR or commit alone does not establish implementation.
 Not every item needs this; it pays off on items with rules, data semantics,
 edge cases or several acceptance criteria.
 
