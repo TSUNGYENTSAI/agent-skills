@@ -2,6 +2,18 @@
 
 Use existing README/architecture guide/AGENTS.md plus source and CI. Avoid a duplicate registry.
 
+## Operating model and guarantee boundary
+
+Record only decisions that affect implementation or verification; use existing project guidance rather than creating a parallel contract.
+
+- Supported users, entrypoints and execution conditions (including concurrency, persistence and recovery when relevant).
+- Trust assumptions: input ownership, mutation and external boundaries. Distinguish assumptions from requirements to enforce them.
+- Required guarantees: domain behavior, invariants, failure semantics, applicable safety/security obligations and external contracts.
+- Explicit non-guarantees: deliberately unsupported usage, integrity, availability, compatibility or recovery where relevant.
+- Validation ownership: input checks at real trust boundaries, necessary internal invariants and appropriate output evaluation.
+
+Do not implement or test excluded guarantees by default. Revisit the contract when supported usage, risks, consumer obligations or requirements change. Missing documentation is not permission to ignore a material safety, security or correctness risk.
+
 ## Architecture (only what is not mechanically discoverable)
 - Core domain capabilities and decision owners: actual symbols/paths.
 - Canonical extension paths and a small working example for each important capability.
