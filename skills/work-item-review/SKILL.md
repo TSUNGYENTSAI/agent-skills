@@ -8,7 +8,7 @@ description: Run a Goldfish review of a work item with a fresh CLI reviewer, pre
 Send the work item to a fresh CLI session without the current conversation or
 prior assessment. The calling agent (the **elephant**) collects source material,
 runs the bundled prompt unchanged, and verifies the returned findings afterward.
-The user owns severity changes and decisions about follow-up.
+The user owns material severity changes and decisions about scope or follow-up. The calling agent verifies both factual accuracy and applicability to the supported contract.
 
 ## Modes
 
@@ -66,10 +66,7 @@ blocker. Use the returned review as the basis for verification.
 Check every finding against the code and documents and mark it **Confirmed**,
 **Partly confirmed** or **Rejected**, with a reason and file:line.
 
-- **Keep the reviewer's severity.** If you think it should change, show
-  `Reviewer: Blocker → Suggested: Major` with the reason; the owner decides.
-  Context the reviewer lacks ("rare in practice", "everyone knows") is a reason
-  to write that context into the work item, not a reason to downgrade silently.
+- **Separate applicability from severity.** Preserve the original finding and severity in the review record. If evidence shows it concerns an explicitly excluded guarantee or unsupported usage, mark it Rejected (out of scope) with the contract reference; do not treat it as a gate or ask the owner to downgrade it. If applicability is uncertain and material, identify the decision needed. For applicable findings, show any proposed severity change (`Reviewer: Blocker → Suggested: Major`) and its reason; the owner decides. Do not dismiss material safety/security risks or contradictions in the operating assumptions. Record missing consequential context; ordinary implementation discretion does not require an extra work-item specification.
 - Move style and wording remarks to a short **Skipped** list.
 - List **Cannot determine** items separately, naming the evidence that would
   settle each one (a test, an output file, a screenshot).

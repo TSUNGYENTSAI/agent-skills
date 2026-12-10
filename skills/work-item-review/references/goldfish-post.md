@@ -12,16 +12,16 @@ unknown.
 Do three things:
 
 A. Is the work item clear?
-Suppose you had received only this work item before implementation. Could you have built the right thing? Find:
+Suppose you had received this work item and the applicable project contracts before implementation. Could a competent implementer deliver the intended outcome with reasonable implementation discretion? Find material gaps:
 - acceptance criteria that are missing or cannot be verified
-- unclear scope (nothing says what is out of scope)
+- consequential scope ambiguity, not merely the absence of an exhaustive out-of-scope list
 - unresolved references, such as "as discussed" or "same as X", whose source you cannot find
 - contradictions with design documents or decision records in the repository
 
 B. Does the implementation match the work item?
 Use the pinned diff as the implementation evidence and repository files for context.
 - List every requirement and acceptance criterion and judge each one: Implemented / Partial / Not implemented / Cannot determine, with evidence (file:line).
-- Behavior the change implements that the work item does not mention.
+- Material behavior, responsibilities or guarantees added beyond the intended scope; ordinary implementation choices are not deviations.
 - Places where the implementation and the description disagree, and whether the document is more likely outdated or the implementation more likely deviates.
 
 C. Is the work item still accurate?
@@ -29,6 +29,7 @@ Where would someone who reads only this work item to understand this code be mis
 
 Rules:
 
+- Judge conformance against current requirements and the supported operating model. Do not add acceptance criteria, demand speculative hardening, or treat explicit non-guarantees as defects. Flag material safety/security risks or contradictions in operating assumptions separately.
 - Do not comment on style, formatting or wording unless it causes a misunderstanding.
 - Every finding needs evidence: a quote from the work item or a file:line. No evidence, no finding.
 - Severity: Blocker (leads to wrong behavior or a wrong understanding), Major, Minor.
