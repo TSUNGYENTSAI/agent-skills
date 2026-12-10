@@ -34,8 +34,8 @@ Do not automatically chain skills or require another document for ordinary chang
 
 ## Choose the lightest workflow
 
-- **Small, local edit** (one module, no change to a public interface, persisted format or user-visible behavior): inspect affected code, make focused change, run relevant fast check; no report template.
-- **Feature / refactor** (anything beyond a small, local edit; this is what "nontrivial" means below): follow the full inner loop below.
+- **Small, low-risk edit:** when the effect is bounded, easy to understand and verify, make a focused change and run the relevant check; no report template. File/module count is not decisive.
+- **Nontrivial feature / refactor:** use the inner loop below, scaled to semantic impact, uncertainty, reversibility and verification cost.
 - **Bug:** reproduce first; prove root cause; fix at the owning boundary; rerun the failing case and a nearby valid case.
 - **PR/MR review:** review behavior evidence, then architecture delta and meaningful code risks; reject unsupported claims.
 - **Repo bootstrap / major refactor:** establish project-specific architecture contract, executable verification entrypoint, and a small number of fitness functions. Reuse tooling already there.
