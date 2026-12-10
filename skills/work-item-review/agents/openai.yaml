@@ -1,6 +1,6 @@
 interface:
   display_name: "Work Item Review"
   short_description: "Goldfish review of work items by a fresh reviewer"
-  default_prompt: "Use $work-item-review in post mode for this work item: collect the raw work item and change, run a fresh reviewer from another model, verify each finding against the code, and report actions without downgrading severity silently."
+  default_prompt: "Use $work-item-review for this work item: choose pre or post mode, collect the raw work item (and the change in post mode), run a fresh reviewer from another model, verify each finding against the code, and report actions without downgrading severity silently."
 policy:
   allow_implicit_invocation: false

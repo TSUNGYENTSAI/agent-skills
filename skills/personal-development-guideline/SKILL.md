@@ -9,7 +9,7 @@ Make the user's development workflow portable across agents. The guideline is an
 
 ## Capture or refine
 
-1. Read [the template](references/guideline-template.md). Inspect relevant existing instructions, tools, representative collaboration and issue/PR/MR history where authorized. Reuse an existing guideline if available.
+1. Read [the template](references/guideline-template.md). Inspect relevant existing instructions, tools, representative collaboration and issue/PR/MR history where authorized. Reuse an existing guideline if available: check any path the user names, then the default location `~/.config/agent-guidelines/<repository-name>.md`.
 2. Identify practices that would help a fresh agent work correctly months from now. Keep actionable instructions, durable setup and access mechanisms, decision gates, and meaningful repository-specific exceptions. Distinguish personal preferences from project conventions; never turn historical permission or inferred preferences into standing instructions.
 3. Check essential access with minimal authorized read-only probes: Git transport and hosting API separately, including issue/PR/MR and CI reads if needed. Record how to access and verify them, not the run transcript. Reading does not establish write access. Do not change credentials or permissions, publish anything, or run expensive checks.
 4. Write the guideline in English using the template. Aim for one page (roughly 300–500 words); exceed it only for essential operational instructions. Omit irrelevant headings and duplicate rules. Use direct instructions, short bullets and only useful commands. Reference project-owned documentation and existing engineering skills rather than restating them.
@@ -22,4 +22,4 @@ Read the local guideline and current repository instructions. Discover current s
 
 ## Privacy
 
-Save only to a user-approved private local path outside every Git working tree; verify the destination and restrict access where supported. If uncertain, ask before writing. Never stage, commit, upload, sync or post filled content. Never expose credentials or restricted data; describe safe credential discovery, not secret values. The user may manually share a sanitized copy for review. Do not modify project or skills repositories during capture or onboarding.
+Save only to a user-approved private local path outside every Git working tree. If the user has not named one, propose `~/.config/agent-guidelines/<repository-name>.md` and ask before writing. Verify the destination and restrict access where supported (for example `chmod 600`). Never stage, commit, upload, sync or post filled content. Never expose credentials or restricted data; describe safe credential discovery, not secret values. The user may manually share a sanitized copy for review. Do not modify project or skills repositories during capture or onboarding.

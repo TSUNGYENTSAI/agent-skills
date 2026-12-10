@@ -6,7 +6,7 @@ Before adding a test, evidence artifact or runtime check, identify the required 
 
 - Test required semantics and meaningful failure paths, not every implementation detail, hypothetical infrastructure failure or violation of an explicit trusted-input assumption.
 - Distinguish test-time verification, evidence collection and runtime enforcement. A recorded input version or hash for reproducibility does not imply repeated hashing or readback during execution. Validate at the owning boundary; independent checks are justified by a distinct requirement or risk.
-- Do not expand required coverage to excluded guarantees. Raise questionable trust assumptions, material security/safety risks or external obligations explicitly rather than treating them as routine hardening.
+- Do not expand required coverage to excluded guarantees (see the guarantee boundary in SKILL.md).
 - Stop when the claim and consequential failure modes are sufficiently supported. Additional verification must materially increase confidence or answer an unresolved decision; report limits rather than demanding exhaustive coverage.
 
 ## Evidence ladder
@@ -45,4 +45,4 @@ Maintain it as behavior changes; a stale verification skill is worse than no ski
 
 ## Proportional effort
 
-For high-risk, nontrivial changes, allow verification to consume the largest share of time/tokens; invest until evidence addresses the failure modes. Lauren's reported 70% token usage is an observation about a participant's practice, not a universal quota. Small, low-risk edits need proportionate verification, not mandatory videos or formal proofs.
+For high-risk, nontrivial changes, invest in verification until the evidence addresses the consequential failure modes; there is no time or token quota. Small, low-risk edits need proportionate verification, not mandatory videos or formal proofs.

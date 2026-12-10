@@ -4,7 +4,7 @@ Use this reference when choosing a reading structure or revising an overloaded a
 
 ## 1. Design a reading contract
 
-Use the Reader Comprehension Contract from SKILL.md: choose the questions before drafting and test those same questions against the finished default view. Keep the questions as a working acceptance checklist unless the user requests a separate brief. For a substantial system explanation, useful candidates are:
+Apply the Reader Comprehension Contract defined in SKILL.md. Keep the questions as a working acceptance checklist unless the user requests a separate brief. For a substantial system explanation, useful candidates are:
 
 - What problem does this system solve, and what is outside its responsibility?
 - Who owns the major decisions?
@@ -12,7 +12,7 @@ Use the Reader Comprehension Contract from SKILL.md: choose the questions before
 - What makes a result acceptable, and what happens when work fails?
 - What exists now, what is intended, and what is still an open contract?
 
-A focused request may need only one or two questions. Only an explicit capability/roadmap request calls for questions about investment or capability evolution. Do not add all questions or all reading layers to every deliverable.
+A focused request may need only one or two questions. Do not add all questions or all reading layers to every deliverable.
 
 Design three reading depths where the scope supports them:
 
