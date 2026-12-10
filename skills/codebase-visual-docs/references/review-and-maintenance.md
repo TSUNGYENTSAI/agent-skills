@@ -6,7 +6,7 @@ Use this reference after authoring or when deciding whether a revision is comple
 
 Reuse the reader questions selected before drafting; the lists below are candidates for choosing them, not a new mandatory questionnaire at review time. Do not broaden a local revision into a whole-system review.
 
-For each original question, locate the answer in the finished default view and state it using only that view. An absent answer, an answer hidden behind exploratory clicks, or one reconstructed from unrelated sections fails the comprehension contract. A nearby source link is supporting evidence, not a replacement for an explanation. Revise the information structure and recheck the same question; do not redefine it to excuse a missing answer. Keep this as a working check unless the user requests a review report.
+For each original question, apply the comprehension check defined in SKILL.md: state the answer using only the finished default view. Keep this as a working check unless the user requests a review report.
 
 Technical review separately asks whether each answer is supported by implementation and evidence. These are two review concerns, not two required agents or review rounds. A rendering check answers neither by itself.
 
@@ -18,7 +18,7 @@ For a substantial system document, an unfamiliar engineer should be able to answ
 4. What establishes that a displayed result satisfies its required conditions?
 5. Which client, transport, hosting, or workflow can change without changing domain meaning?
 
-Choose only questions relevant to the actual purpose. Only for an explicitly requested roadmap or capability-evolution task, consider:
+Choose only questions relevant to the actual purpose. For a roadmap task (see SKILL.md), consider:
 
 1. What is useful today and within what scope?
 2. Which owners or capabilities can evolve independently?
@@ -80,8 +80,6 @@ Use available tools and existing validation commands. If a check cannot be run, 
 
 A static document can be technically reviewed without executing the whole product. Browser screenshots confirm presentation, not execution correctness. A source-reference hash confirms provenance, not a new runtime acceptance.
 
-Do not create word/token/performance benchmarks, full acceptance campaigns, or new document frameworks unless requested or actually needed to resolve the task's uncertainty.
-
 ## 5. Use a bounded correction loop
 
 Classify feedback before changing the artifact:
@@ -111,7 +109,7 @@ Finish when:
 - Canonical sources and generated deliverables agree.
 - Relevant checks pass, or unavailable checks and remaining limits are accurately reported.
 
-Do not continue adding sections, renaming layers, inventing maturity metrics, or polishing the same accepted model without a demonstrated problem. A synthetic forward-test or successful static check does not prove improved first-pass readability or reduced revision burden in real tasks; report that limitation honestly. Maintenance resumes when implementation, agreed direction, evidence, or actual reader feedback changes.
+Do not continue adding sections, renaming layers, inventing maturity metrics, or polishing the same accepted model without a demonstrated problem. Maintenance resumes when implementation, agreed direction, evidence, or actual reader feedback changes.
 
 ## 7. Deliver and maintain one authority
 

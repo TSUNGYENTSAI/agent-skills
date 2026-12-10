@@ -17,7 +17,8 @@ The user owns material severity changes and decisions about scope or follow-up. 
 | `pre` | Before implementation (a Ready gate) | Work item, linked docs, repository |
 | `post` | Before merge or closing the item | The above plus the implementing change |
 
-Default to `post` when the user names an implemented item, otherwise `pre`.
+Default to `post` when the item is implemented (a linked MR or commits exist),
+otherwise `pre`.
 Not every item needs this; it pays off on items with rules, data semantics,
 edge cases or several acceptance criteria.
 
@@ -27,7 +28,9 @@ Use `.review/<id>/` at the repository root (`WI_REVIEW_DIR` overrides `.review`)
 Before saving tracker data, ensure Git ignores the entire review directory,
 including its contents, and check that existing review files are untracked.
 Use a local exclude rule if needed. Use only a reviewer provider approved to
-process the work item and repository contents.
+process the work item and repository contents. The reviewer CLI sends this
+material to its vendor; unless the user or repository instructions have already
+approved that provider for this repository, ask before the first run.
 
 - `workitem.md` — the tracker output with title, description, acceptance
   criteria, comments and links. Preserve it verbatim. If the tracker exposes

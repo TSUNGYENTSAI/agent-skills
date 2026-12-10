@@ -9,7 +9,7 @@ description: Apply cross-project engineering discipline to agent-assisted implem
 
 Produce the **smallest maintainable, demonstrably correct change**. Improve the repository so the next agent can repeat the good behavior without having read this conversation. Prioritize **working evidence over claims**, **architecture and interfaces over prose**, and **subtraction over accumulation**.
 
-This skill describes **personal engineering habits** and how to apply them. It does **not** set universal module boundaries, ban all comments, mandate TLA+, or replace the architecture/verification contract of the current repository.
+This skill describes **personal engineering habits** and how to apply them. It does **not** set universal module boundaries, ban all comments, mandate TLA+, or replace the architecture/verification contract of the current repository. When the repository contract and this skill differ, follow the repository contract; the expectation that a claimed behavior is backed by real execution evidence still applies.
 
 ## Scope of guarantees
 
@@ -19,7 +19,7 @@ Define correctness against the intended outcome, supported operating model and r
 
 1. **Design from the domain and data.** Establish the intended behavior, inputs, invariants, owners and canonical extension point before inventing code. Challenge the premise and read the closest real implementation.
 2. **Write less, clearer code.** Reuse and consolidate first; prefer simple direct control flow over one-caller wrappers, parallel pipelines, compatibility shims and speculative generality. Name the data shape and ownership. Make states that violate required domain invariants difficult to represent. Optimize for the reader's understanding, not the fewest lines; simplifying never authorizes dropping requested behavior. For a concrete structure or readability decision, read `references/readable-implementation.md` (examples in `references/implementation-examples.md`).
-3. **Comments are an exception, not a solution.** Favor readable code, types, tests and executable checks over comments defending a workaround. Review existing/new comments for stale claims or encoded rules. Retain a concise comment when it carries information not recoverable from code (external specification, subtle mathematical or concurrency invariant, necessary safety constraint, intentional non-obvious trade-off, legal/license notice). Do not delete necessary API docstrings or project-mandated documentation. Never treat “few comments” as a numeric quality metric. See `references/comment-policy.md`.
+3. **Comments are an exception, not a solution.** Favor readable code, types, tests and executable checks over comments defending a workaround. Keep a concise comment only when it carries information not recoverable from code; `references/comment-policy.md` owns the review procedure and legitimate exceptions.
 4. **Spend serious effort proving behavior.** Do not declare success because code compiles, unit tests are green, or an agent says “done.” Use the narrowest **real execution surface** that can prove the claimed behavior, then increase coverage with risk. Stop when the required behavior and consequential failure modes are sufficiently established; do not target a time/token quota or coverage count. See `references/verification-evidence.md`.
 5. **Review proof and prevent recurrence.** Inspect executable results, screenshots/video, traces, replay, contract/property checks or formal models when relevant; always retain enough code/architecture review to assess responsibility and long-term maintenance. For each recurring material failure within the supported contract, improve API/design first, then the smallest useful type/lint/test/CI check, with prose last. A Skill can guide this; only tools and code enforce it.
 
@@ -34,8 +34,8 @@ Do not automatically chain skills or require another document for ordinary chang
 
 ## Choose the lightest workflow
 
-- **Small, local edit:** inspect affected code, make focused change, run relevant fast check; no report template.
-- **Feature / refactor:** follow the full inner loop below.
+- **Small, local edit** (one module, no change to a public interface, persisted format or user-visible behavior): inspect affected code, make focused change, run relevant fast check; no report template.
+- **Feature / refactor** (anything beyond a small, local edit; this is what "nontrivial" means below): follow the full inner loop below.
 - **Bug:** reproduce first; prove root cause; fix at the owning boundary; rerun the failing case and a nearby valid case.
 - **PR/MR review:** review behavior evidence, then architecture delta and meaningful code risks; reject unsupported claims.
 - **Repo bootstrap / major refactor:** establish project-specific architecture contract, executable verification entrypoint, and a small number of fitness functions. Reuse tooling already there.
@@ -117,4 +117,4 @@ If no reliable project-local way exists to prove behavior, propose a `verify-<ap
 
 ## Attribution and scope
 
-Principles informed by Lauren Tan's 2026 *All Code Is Slop (Except Mine)* talk and the official Cursor `pstack` skills (especially `correct`, `no-comments`, `create-verification-skill`, `maintain-verification-skill`, `statechart`, `principle-prove-it-works`, `reflect`). This is a selective adaptation, not a copy or a claim that the speaker mandates these defaults. See `references/source-and-adaptation.md`.
+Principles informed by Lauren Tan's 2026 *All Code Is Slop (Except Mine)* talk and the official Cursor `pstack` skills (especially `correct`, `no-comments`, `create-verification-skill`, `maintain-verification-skill`, `statechart`, `principle-prove-it-works`, `reflect`). This is a selective adaptation, not a copy or a claim that the speaker mandates these defaults. See `references/source-and-adaptation.md`. To evaluate whether this skill improves outcomes on real tasks, use `references/pilot-protocol.md`; implementing agents do not need it.
